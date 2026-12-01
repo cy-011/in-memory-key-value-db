@@ -257,6 +257,17 @@ Add a new key and value, or change the value of an existing key.
 ### Objective
 - Seperate the database commands into smaller functions so the code is easier to read and maintain.
 
+### Changes made
+- Move the SET, GET, DELETE, KEYS, and COUNT operations into functions in command.c.
+- Added their declarations and the shared Pair defination to commands.h.
+- Kept command input and argument checks in main.c.
+
+### Veficication
+- Ran MiniDB and tested SET name Alice, GET name, COUNT, KEYS, and DELETE name.
+- The commands displayed Saved., Alice, 1, name, and Deleted., respectively.
+- Get name displayed Unknown command. Type HELP., showinf that command names are case-sensitive.
+- EXIT closed the program.
+
 ## Phase 4: Dynamic memory allocation
 
 ## Phase 5: Hashmap implementation
