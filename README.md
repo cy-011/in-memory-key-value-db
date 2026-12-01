@@ -29,6 +29,7 @@ A lightweight in-memory key-value database developed from scratch using C.
     | `DELETE <key>` | Delete a record | `DELETE name` |
     | `KEYS` | List all stored keys | `KEYS` |
     | `COUNT` | Display the number of stored records | `COUNT` |
+    
     **Note:** Commands are currently case-sensitive.
     
  
