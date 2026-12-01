@@ -13,7 +13,7 @@ int main(){
         int pair_count = 0;
 
         while(1){
-            printf("minidb> ");
+            printf("minidb >>> ");
 
             if (fgets(input, sizeof input, stdin) == NULL){
                     break;
