@@ -268,6 +268,61 @@ Add a new key and value, or change the value of an existing key.
 - Get name displayed Unknown command. Type HELP., showinf that command names are case-sensitive.
 - EXIT closed the program.
 
+## Phase 3.7: Boundary Testing
+
+### 1. Empty database and invalid input
+| Test | Command or setup | Expected | Actual | Result |
+|---|---|---|---|---|
+| Count empty database | COUNT | 0 | 0 | Pass |
+| List keys in empty database | KEYS | No keys printed | No keys printed | Pass |
+| GET without a key | GET | `Usage: GET <key>` | `Usage: GET <key>` | Pass |
+| DELETE without a key | DELETE | `Usage: DELETE <KEY>` | `Usage: DELETE <KEY>` | Pass |
+| SET without a value | SET name | `Usage: SET <key> <value>` | `Usage: SET <key> <value>` | Pass |
+| GET with an extra argument | GET name extra | `Usage: GET <key>` | `Usage: GET <key>` | Pass |
+| SET with an extra argument | SET name Alice extra	| `Usage: SET <key> <value>` | `Usage: SET <key> <value>` | Pass |
+| GET nonexistent key | GET missing | Key not found. | Key not found. | Pass |
+| DELETE nonexistent key | DELETE missing | Key not found. | Key not found. | Pass |
+
+### 2. Add, update, and delete
+| Test | Command or setup | Expected | Actual | Result |
+|---|---|---|---|---| 
+| Add a new key | SET name Alice | Saved. | Saved. | Pass |
+| Retrieve a value | GET name | Alice | Alice | Pass |
+| Count after adding | COUNT | 1 | 1 | Pass |
+| Update an existing key | SET name Bob | Updates. | Updates. | Pass |
+| Retrieve updated value | GET name | Bob | Bob | Pass |
+| Count after updating | COUNT | 1 | 1 | Pass |
+| Delete an existing key | DELETE name | Deleted. | Deleted. | Pass |
+| Count after deleting | COUNT	| 0 | 0 | Pass |
+| Retrieve deleted key | GET name | Key not found. | Key not found. | Pass |
+
+### 3. Length limits
+| Test | Command or setup | Expected | Actual | Result |
+|---|---|---|---|---| 
+| Maximum valid key length (49-character key) | SET + 49 a character + x as the value | Saved. | Saved. | Pass |
+| Key exceeds maximum length (50-character key) | SET + 50 b characters + x as the value |  Key or value is too long. | Key or value is too long. | Pass |
+| Maximum valid value length (49-character value) | SET short + 49 c characters | Saved. | Saved. | Pass |
+| Value exceeds maximum length (50-character value) | SET short + 50 d characters | Key or value is too long. | Key or value is too long. | Pass |
+| Count after rejected SET commands | COUNT after the four SET commands | 2 | 2 | Pass |
+
+### 4. Full database
+Added 100 different keys (`k1` to `k100`) before running these tests. 
+| Test | Command or setup | Expected | Actual | Result |
+|---|---|---|---|---| 
+| Count at full capacity | COUNT | 100 | 100 | Pass |
+| Add a key when full | SET k101 x | Database is full. | Database is full. | Pass |
+| Update a key when full | SET k1 changed | Updates. | Updates. | Pass
+| Retrieve updated value when full | GET k1 | changed | changed | Pass |
+| Count after update when full | COUNT | 100 | 100 | Pass |
+
+### 5. Input buffer limit
+| Test | Command or setup | Expected | Actual | Result |
+|---|---|---|---|---| 
+| Input longer than the 100-character buffer | SET with a 120-character key and x as the value, followed by COUNT | `Input too long.`; COUNT is `0` | `Input too long.`; COUNT was `0` | Pass |
+
+The test initially failed because the long line was split into two commands. After fixing input handling in main.c, the same test passed.
+
+
 ## Phase 4: Dynamic memory allocation
 
 ## Phase 5: Hashmap implementation

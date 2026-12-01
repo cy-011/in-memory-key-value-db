@@ -20,7 +20,7 @@ A lightweight in-memory key-value database developed from scratch using C.
 
     ## Supported Commands
 
-    | Comman | Description | Example |
+    | Command | Description | Example |
     |---|---|---|
     | `HELP` | Display availble commands | `HELP` |
     | `EXIT` | Terminate the program | `EXIT` |
@@ -29,7 +29,7 @@ A lightweight in-memory key-value database developed from scratch using C.
     | `DELETE <key>` | Delete a record | `DELETE name` |
     | `KEYS` | List all stored keys | `KEYS` |
     | `COUNT` | Display the number of stored records | `COUNT` |
-    **Not3:** Commands are currently case-sensitive.
+    **Note:** Commands are currently case-sensitive.
     
  
 

@@ -14,6 +14,17 @@ int main(){
                     break;
             }
             
+            // Reject an overlong input line and discard its remaining characters.
+            if (strchr(input, '\n') == NULL && strlen(input) == sizeof input -1 ) {
+                int ch;
+
+                while ((ch = getchar()) != '\n' && ch != EOF) {
+                }
+                
+                printf("Input too long.\n");
+                continue;
+            }
+            
             input[strcspn(input, "\n")] = '\0'; // Remove newline (String complement span)
 
             char *command = strtok(input, " ");

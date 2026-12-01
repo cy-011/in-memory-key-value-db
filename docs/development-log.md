@@ -38,6 +38,9 @@
 - Verified record creation, retrieval, updating and deletion.
 - Verified handling of missing keys and invalid commands.
 - After refractoring, manually verified SET, GET, COUNT, KEYS, DELETE, and EXIT in one run.
+- Completed 29 Phase 3.7 boundary test covering invalid input, CRUD operations, key and value lengths, database capicity, and the input buffer.
+- All 29 tests passed in the final run.
+- The overlong-input test initially failed becasue one line was read as two commands. Fixed main,c to reject and discard whole line, then rerun the test successfully.
 
 ### Limitations
 - Commands are case-sensitive.
