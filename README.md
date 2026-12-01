@@ -18,11 +18,26 @@ A lightweight in-memory key-value database developed from scratch using C.
 - Display all stored records.
 - Save and load data from files.
 
+    ## Supported Commands
+
+    | Comman | Description | Example |
+    |---|---|---|
+    | `HELP` | Display availble commands | `HELP` |
+    | `EXIT` | Terminate the program | `EXIT` |
+    | `SET <key> <value>` |Create or update a record | `SET name John` |
+    | `GET <key> <value>` | Retrieve a stored value | `GET name` |
+    | `DELETE <key>` | Delete a record | `DELETE name` |
+    | `KEYS` | List all stored keys | `KEYS` |
+    | `COUNT` | Display the number of stored records | `COUNT` |
+    **Not3:** Commands are currently case-sensitive.
+    
+ 
+
 ## Development Roadmap
 
-- [ ] Phase 1: Basic database structure
-- [ ] Phase 2: Command-line interface (CLI)
-- [ ] Phase 3: CRUD operations
+- [x] Phase 1: Basic database structure
+- [x] Phase 2: Command-line interface (CLI)
+- [x] Phase 3: CRUD operations
 - [ ] Phase 4: Dynamic memory allocation
 - [ ] Phase 5: Hashmap implementation
 - [ ] Phase 6: File persistence
