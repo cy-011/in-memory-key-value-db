@@ -254,6 +254,9 @@ Add a new key and value, or change the value of an existing key.
 
 ## Phase 3.6: Code Refactoring
 
+### Objective
+- Seperate the database commands into smaller functions so the code is easier to read and maintain.
+
 ## Phase 4: Dynamic memory allocation
 
 ## Phase 5: Hashmap implementation

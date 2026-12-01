@@ -30,12 +30,14 @@
 - Implemented CRUD operations.
 - Implemented HELP, EXIT, KEYS and COUNT commands.
 - Implemented basic input validation and error handling.
+- Refractored SET, GET, DELETE, KEYS, and COUNT into functions in commands.c
 
 ### Testing
 - Conducted 17 initial functionality tests.
 - All 17 tests passed.
 - Verified record creation, retrieval, updating and deletion.
 - Verified handling of missing keys and invalid commands.
+- After refractoring, manually verified SET, GET, COUNT, KEYS, DELETE, and EXIT in one run.
 
 ### Limitations
 - Commands are case-sensitive.
@@ -43,6 +45,6 @@
 - Boundary and memory-safety testing is still required.
 
 ### Next Steps
-- Refactor code into separate functions.
 - Improve modularity and maintainability.
 - Implement dynamic memory allocation.
+
