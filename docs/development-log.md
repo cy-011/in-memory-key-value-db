@@ -51,3 +51,17 @@
 - Improve modularity and maintainability.
 - Implement dynamic memory allocation.
 
+## 2 December 2026 - Dynamic Memory Allocation
+
+### Completed 
+- Replace the fixed 100-pair array with a dymanically allocated array.
+- Made SET grow the array when it reaches capacity.
+- Added memory cleanup when MiniDB exirts.
+
+### Testing
+- Added 9 pairs, crossing the starting capacity of 4 and the next capacity of 8.
+- Verified GET, update, DELETE, and COUNT after growth.
+- Added 101 pairs and retrieve the 101st pair; all three Phase 4 verification tests passed.
+
+### Next Steps
+- Begin Phase 5: hashmap implementation.
