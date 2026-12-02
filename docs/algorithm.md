@@ -376,7 +376,7 @@ The test initially failed because the long line was split into two commands. Aft
 |---|---|---|---|
 | Grow past starting capacity | Add 9 pairs; `COUNT` shows 9 | 9 pairs saved; `COUNT` showed 9 | Pass|
 | Commands after growth | GET, update, and DELETE work; final `COUNT` is `8` | `v5`, `Updates.`, `changed`, `Deleted.`, then `8` | Pass |
-| Grow beyond old 100-pair limit | `COUNT` shows `101`; `GET k101` shows `x`; `101`, `x` | Pass |
+| Grow beyond old 100-pair limit | `COUNT` shows `101`; `GET k101` shows `x` | `101`, `x` | Pass |
 
 
 ## Phase 5: Hashmap implementation
