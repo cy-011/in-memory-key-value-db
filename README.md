@@ -39,7 +39,7 @@ A lightweight in-memory key-value database developed from scratch using C.
 - [x] Phase 1: Basic database structure
 - [x] Phase 2: Command-line interface (CLI)
 - [x] Phase 3: CRUD operations
-- [ ] Phase 4: Dynamic memory allocation
+- [x] Phase 4: Dynamic memory allocation
 - [ ] Phase 5: Hashmap implementation
 - [ ] Phase 6: File persistence
 - [ ] Phase 7: REST API integration
