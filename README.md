@@ -32,8 +32,6 @@ A lightweight in-memory key-value database developed from scratch using C.
     
     **Note:** Commands are currently case-sensitive.
     
- 
-
 ## Development Roadmap
 
 - [x] Phase 1: Basic database structure
