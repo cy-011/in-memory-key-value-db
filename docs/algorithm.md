@@ -1,4 +1,4 @@
-# Algorithm for minidb
+# Algorithm for MiniDB
 
 ## Phase 1: Basic database structure
 
