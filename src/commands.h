@@ -7,7 +7,7 @@ typedef struct {
     char value[50];
 } Pair;
 
-void handle_set(Pair pairs[], int *pair_count, const char *key, const char *value);
+void handle_set(Pair **pairs, int *pair_count, int *capacity, const char *key, const char *value);
 
 void handle_get(const Pair pairs[], int pair_count, const char *key);
 

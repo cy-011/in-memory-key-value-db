@@ -1,18 +1,19 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "commands.h"
 
-void handle_set(Pair pairs[], int *pair_count, const char *key, const char *value){
-   if (strlen(key) >= sizeof pairs[0].key || 
-       strlen(value) >= sizeof pairs[0].value) {
+void handle_set(Pair **pairs, int *pair_count, int *capacity, const char *key, const char *value){
+   if (strlen(key) >= sizeof (*pairs)[0].key || 
+       strlen(value) >= sizeof (*pairs)[0].value) {
             printf("Key or value is too long.\n");
     } else {
         int found = 0;
 
         // If the key already exists, replace its value.
         for (int i = 0; i < *pair_count; i++) {
-            if (strcmp(pairs[i].key, key) == 0) {
-                strcpy(pairs[i].value, value);
+            if (strcmp((*pairs)[i].key, key) == 0) {
+                strcpy((*pairs)[i].value, value);
                 found = 1;
                 printf("Updates.\n");
                 break;
@@ -21,15 +22,29 @@ void handle_set(Pair pairs[], int *pair_count, const char *key, const char *valu
 
         // Add a new pair only if the key was not found 
         if (!found) {
-            if (*pair_count >= MAX_PAIRS) {
-                printf("Database is full.\n");
-            } else {
-                strcpy(pairs[*pair_count].key, key);
-                strcpy(pairs[*pair_count].value, value);
-                (*pair_count)++;
-                printf("Saved.\n");
+
+            // Grow the array when there is no space for a new pair.
+            if (*pair_count == *capacity) {
+                int new_capacity = *capacity * 2;
+
+                // keep the original array safe if resizing fails.
+                Pair *resized_pair = realloc(*pairs, new_capacity * sizeof **pairs);
+
+                if (resized_pair == NULL) {
+                    printf("Could not allocate memory.\n");
+                    return;
+                }
+                
+                // Use the resized array, record its new capacity.
+                *pairs = resized_pair;
+                *capacity = new_capacity;
             }
-        }
+
+            strcpy((*pairs)[*pair_count].key, key);
+            strcpy((*pairs)[*pair_count].value, value);
+            (*pair_count)++;
+            printf("Saved.\n");
+            }
     }
 }
 

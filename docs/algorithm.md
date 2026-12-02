@@ -325,6 +325,60 @@ The test initially failed because the long line was split into two commands. Aft
 
 ## Phase 4: Dynamic memory allocation
 
+### Objective
+- Allow MiniDB to store a growing number of key-value pairs by allocating and expanding the `Pair` array as needed
+
+### Data Structure Changes
+- Replace fixed `Pair pairs[MAX_PAIRS]` array with a dynamic allocation `Pair *pairs`.
+- Add a capacity variable to track how many pairs currently fit.
+- Keep `pair_count` to track how many pairs are stored.
+- Keep the `Pair` struct's `key[50]` an `value[50]`.
+- `malloc` allocates the initial array, `realloc` grows when MiniDB needs more space.
+
+### High-Level Algorithm
+
+    START
+        INITIAL ALLOCATION (main.c) 
+        Set starting capacity to 4
+        Set number of stored pairs to 0
+        Allocate memory for 4 pairs
+
+        IF allocation fails
+            Display an error
+            Stop the program
+        END IF
+    
+        GROW ARRAY WHEN ADDING A NEW KEY (handle_set in commands.c)
+        IF pair_count equals capacity
+            Try to double the array's capacity
+        
+            IF resizing fails
+                Display an error and do not add the pair
+                Stop SET
+            ELSE
+                Use the resized array
+                Update capacity to the new size
+            END IF
+        END IF
+        Add the new pair
+        Increase pair_count by 1
+    END
+
+
+### Memory Cleanup
+    START
+        CLEANUP (main.c)
+        Free the pair array when command loop end
+    END
+
+### Verification
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| Grow past starting capacity | Add 9 pairs; `COUNT` shows 9 | 9 pairs saved; `COUNT` showed 9 | Pass|
+| Commands after growth | GET, update, and DELETE work; final `COUNT` is `8` | `v5`, `Updates.`, `changed`, `Deleted.`, then `8` | Pass |
+| Grow beyond old 100-pair limit | `COUNT` shows `101`; `GET k101` shows `x`; `101`, `x` | Pass |
+
+
 ## Phase 5: Hashmap implementation
 
 ## Phase 6: File persistence
