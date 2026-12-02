@@ -381,6 +381,29 @@ The test initially failed because the long line was split into two commands. Aft
 
 ## Phase 5: Hashmap implementation
 
+### Objective
+- Use a hash table to store key-value pairs so MiniDB can find, add, update, and delete keys efficiently.
+
+### Data Structure Changes
+
+### Hash Function
+
+### Collision Handling
+
+### Command Algorithms
+
+#### SET
+
+#### GET
+
+#### DELETE
+
+#### KEYS and COUNT
+
+### Resizing and Memory Cleanup
+
+### Verification
+
 ## Phase 6: File persistence
 
 ## Phase 7: REST API integration
