@@ -541,6 +541,55 @@ The test initially failed because the long line was split into two commands. Aft
 
 ## Phase 6: File persistence
 
+### Objective
+- Keep MiniDB's data between runs: 
+    1. save key-value pairs to a file before program closes
+    2. load back into hash table when it starts
+
+### File Format
+- Store one key-value pair per line as `key value`
+- Seperate the key and value with a space.
+- Keys and values cannot contain spaces.
+
+### Loading Data at Startup
+    START
+        Open the database file for reading
+        IF the file do not exist
+            Start with an empty hash table
+        ELSE
+            FOR each line in the file
+                Read the key and value
+                Add the pair to the hash table
+                Increase the pair_count for each new key
+            END FOR
+            Close the file
+        END IF
+    END
+
+### Saving Data
+    START
+        Open database file for writing
+        IF the file could not be opened
+            Return an error
+        END IF
+
+        FOR each bucket from 0 to bucket_count -1
+            Set current to first pair in that bucket
+
+            WHILE current is not NULL
+                Write current's key and value to the file
+                Set current to the next pair
+            END WHILE
+        END FOR
+
+        Close the file
+        Return success
+    END
+
+### Error Handling
+
+### Verification
+
 ## Phase 7: REST API integration
 
 ## Phase 8: Testing and performance evaluation

@@ -4,6 +4,93 @@
 #include <stddef.h>
 #include "commands.h"
 
+int load_Database(const char *filename, Pair ***buckets_ptr, int *pair_count, size_t *bucket_count_ptr) {
+    
+    // Open the database file for reading
+    FILE *file = fopen(filename, "r");
+    char key[50];
+    char value[50];
+
+    // If the file cannot be opened, start with empty table
+    if (file == NULL) {
+        return 0;
+    }
+
+    // Read each key-value pair from the file.
+    while (fscanf(file, "%49s %49s", key, value) == 2) {
+
+        // Use the key's hash to select the bucket to search.
+        size_t index = get_Bucket_Index(key, *bucket_count_ptr);
+        Pair *current = (*buckets_ptr)[index];
+        int found = 0;
+
+        while (current != NULL) {
+            if (strcmp(current->key, key) == 0) {
+                strcpy(current->value, value);
+                found = 1;
+                break;
+            }
+            current = current->next;
+        }
+
+        if (found) {
+            continue;
+        }
+        
+        // Resize the table when the number of pairs reaches the bucket count.
+        if((size_t)*pair_count >= *bucket_count_ptr) {
+            if(!resize_Buckets(buckets_ptr, bucket_count_ptr)) {
+                printf("Could not resize table.\n");
+                fclose(file);
+                return -1;
+            }
+            // Bucket count changed, recalculate this key's bucket.
+            index = get_Bucket_Index(key, *bucket_count_ptr);
+        }
+
+        // Create a new pair if the key was not found.
+        Pair *new_pair = malloc(sizeof *new_pair);
+        if (new_pair == NULL) {
+            printf("Could not allocate memory.\n");
+            fclose(file);
+            return -1;
+        }
+
+        strcpy(new_pair->key, key);
+        strcpy(new_pair->value, value);
+
+        // Link the new pair to the front of its bucket.
+        new_pair->next = (*buckets_ptr)[index];
+        (*buckets_ptr)[index] = new_pair;
+        (*pair_count)++;
+        
+    }
+
+    fclose(file);
+    return 0;
+}
+
+int save_Database(const char *filename, Pair ***buckets_ptr, size_t *bucket_count_ptr) {
+
+    FILE *file = fopen(filename, "w");
+    if (file == NULL) {
+        printf("Could not open file %s for writing.\n", filename);
+        return -1;
+    }
+
+    for (size_t i = 0; i < bucket_count; i++) {
+        Pair *current - bucket[i];
+
+        while (current != NULL) {
+            fprintf(file, "%s %s\n", current->key, current->value);
+            current = current->next;
+        }
+    }
+
+    fclose(file);
+    return 0;
+}
+
 size_t get_Bucket_Index (const char *key, size_t bucket_count) {
     size_t hash = 0;
 
@@ -102,7 +189,6 @@ void handle_set(Pair ***buckets_ptr, int *pair_count, size_t *bucket_count_ptr, 
         printf("Saved.\n");
     }
 }
-
 
 void handle_get(Pair *const buckets[], size_t bucket_count, const char *key){
 

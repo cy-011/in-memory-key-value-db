@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include "commands.h"
 
+#define DATABASE_FILE "minidb.txt"
+
 int main(){
     char input[100];
     size_t bucket_count = 8;
@@ -12,6 +14,13 @@ int main(){
 
     if (buckets == NULL) {
         printf("Could not allocate memory.\n");
+        return 1;
+    }
+
+    // Load saved pairs into the hash table before starting the command loop.
+    if (load_Database(DATABASE_FILE, &buckets, &pair_count, &bucket_count) != 0) {
+        printf("Could not load database.\n");
+        free(buckets);
         return 1;
     }
 
@@ -46,6 +55,9 @@ int main(){
 
         // EXIT: Stop the program.
         } else if (strcmp(command, "EXIT") == 0){ 
+            if (save_Database(DATABASE_FILE, &buckets, &bucket_count) != 0) {
+                printf("Could not save database.\n");
+            }
             break;
 
         // SET: Add a new key and value, or update  an existing value.
