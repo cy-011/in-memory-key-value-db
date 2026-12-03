@@ -592,8 +592,9 @@ The test initially failed because the long line was split into two commands. Aft
 - If the database file cannot be opened for saving, saving returns an error.
 
 ### Verification
-- Updated an existing key, exited, and restarted; the updated value loaded correcetly.
-- Delete a key, exited, and restarted; the key remained absent and the count remained 0;
+- Set a key, exited, and restarted MiniDB; the key and value loaded correctly.
+- Updated an existing key, exited, and restarted; the updated value loaded correctly.
+- Deleted a key, exited, and restarted; the key remained absent and `COUNT` was `0`.
 
 ## Phase 7: REST API integration
 

@@ -83,3 +83,23 @@
 ### Next Steps
 - Implement Resizing
 - Begin Phase 6: File Persistence
+
+## 3 December 2026 - File Persistence
+
+### Completed
+- Added `load_Database` to read key-value pairs from `minidb.txt` into the hash table at startup.
+- Added `save_Database` to write all pairs to `minidb.txt` when MiniDB exits.
+- Stored one key-valye pair perline, seperated by a space.
+
+### Error Handling
+- If the database file cannot be opened at startup, MiniDB starts with an empty table.
+- If memory allocation fails while loading a pair, loading returns and error and closes the file.
+- If the database file cannot be opened for saving, saving returns an error.
+
+### Verification
+- Set a key, exited, and restarted MiniDB; the key and value loaded correctly.
+- Updated an existing key, exited, and restarted; the updated value loaded correctly.
+- Deleted a key, exited, and restarted; the key remained absent and `COUNT` was `0`.
+
+### Next Steps
+- BEgin Phase 7: REST API integration.
