@@ -102,4 +102,4 @@
 - Deleted a key, exited, and restarted; the key remained absent and `COUNT` was `0`.
 
 ### Next Steps
-- BEgin Phase 7: REST API integration.
+- Begin Phase 7: REST API integration.
