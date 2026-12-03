@@ -2,9 +2,10 @@
 #include <string.h>
 #define MAX_PAIRS 100
 
-typedef struct {
+typedef struct Pair {
     char key[50];
     char value[50];
+    struct Pair *next;
 } Pair;
 
 void handle_set(Pair **pairs, int *pair_count, int *capacity, const char *key, const char *value);

@@ -5,11 +5,11 @@
 
 int main(){
     char input[100];
-    int capacity = 4;
+    int bucket_count = 8;
     int pair_count = 0; 
-    Pair *pairs = malloc(capacity * sizeof *pairs);
+    Pair **buckets = calloc(bucket_count, sizeof *buckets);
 
-    if (pairs == NULL) {
+    if (buckets == NULL) {
         printf("Could not allocate memory.\n");
         return 1;
     }

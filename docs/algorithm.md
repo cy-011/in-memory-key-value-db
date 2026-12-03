@@ -337,8 +337,8 @@ The test initially failed because the long line was split into two commands. Aft
 
 ### High-Level Algorithm
 
+    INITIAL ALLOCATION (main.c) 
     START
-        INITIAL ALLOCATION (main.c) 
         Set starting capacity to 4
         Set number of stored pairs to 0
         Allocate memory for 4 pairs
@@ -347,8 +347,10 @@ The test initially failed because the long line was split into two commands. Aft
             Display an error
             Stop the program
         END IF
+    END
     
-        GROW ARRAY WHEN ADDING A NEW KEY (handle_set in commands.c)
+    GROW ARRAY WHEN ADDING A NEW KEY (handle_set in commands.c)
+    START
         IF pair_count equals capacity
             Try to double the array's capacity
         
@@ -385,6 +387,28 @@ The test initially failed because the long line was split into two commands. Aft
 - Use a hash table to store key-value pairs so MiniDB can find, add, update, and delete keys efficiently.
 
 ### Data Structure Changes
+- Add `next` to structure name `Pair`. 
+- Replace the growing `Pair` array with an array of bucke pointers, and keep a pair count.
+
+    START
+        Set number of buckets to 8
+        Set number of stored pairs to 0
+
+        Create an array of 8 bucket pointers
+
+        IF creating the array fails 
+            Display an error
+            Stop the program
+        END IF
+
+        Set every bucket pointer to empty (NULL)
+
+        When a pair is added 
+            Find the buckey for the new key
+            Use the new pair's pointer to link it to the pairs already in that bucket
+            Increase the number of stored pairs by 1
+    END
+
 
 ### Hash Function
 
