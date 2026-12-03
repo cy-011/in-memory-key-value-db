@@ -65,3 +65,21 @@
 
 ### Next Steps
 - Begin Phase 5: hashmap implementation.
+
+## 3 December 2026 - Implement Hash Table
+
+### Completed
+- Replace the dynamic `Pair` array with a fixed-size array of bucket pointers and linked lists.
+- Added a hash function to choose a bucket and link-list collission handling.
+- Updated SET, GET, DELETE, and KEYS to work with buckets; COUNT uses `pair_count`.
+- Added cleanup to free all pair nodes and the bucket array when MiniDB exits.
+
+### Testing
+- Basic commands, colliding keys (`a` and `i`), deleteing each key while confirming the other remains acessible, and exiting MiniDB.
+
+### To-Note
+- Resizing is not implemented. Table currently uses a fixed numbers of buckets.
+
+### Next Steps
+- Implement Resizing
+- Begin Phase 6: File Persistence
