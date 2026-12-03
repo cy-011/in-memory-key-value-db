@@ -38,8 +38,8 @@ A lightweight in-memory key-value database developed from scratch using C.
 - [x] Phase 2: Command-line interface (CLI)
 - [x] Phase 3: CRUD operations
 - [x] Phase 4: Dynamic memory allocation
-- [ ] Phase 5: Hashmap implementation
-- [ ] Phase 6: File persistence
+- [x] Phase 5: Hashmap implementation
+- [x] Phase 6: File persistence
 - [ ] Phase 7: REST API integration
 - [ ] Phase 8: Testing and performance evaluation
 

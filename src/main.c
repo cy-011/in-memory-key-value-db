@@ -55,7 +55,7 @@ int main(){
 
         // EXIT: Stop the program.
         } else if (strcmp(command, "EXIT") == 0){ 
-            if (save_Database(DATABASE_FILE, &buckets, &bucket_count) != 0) {
+            if (save_Database(DATABASE_FILE, buckets, bucket_count) != 0) {
                 printf("Could not save database.\n");
             }
             break;

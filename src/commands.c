@@ -70,7 +70,7 @@ int load_Database(const char *filename, Pair ***buckets_ptr, int *pair_count, si
     return 0;
 }
 
-int save_Database(const char *filename, Pair ***buckets_ptr, size_t *bucket_count_ptr) {
+int save_Database(const char *filename, Pair **buckets, size_t bucket_count) {
 
     FILE *file = fopen(filename, "w");
     if (file == NULL) {
@@ -79,7 +79,7 @@ int save_Database(const char *filename, Pair ***buckets_ptr, size_t *bucket_coun
     }
 
     for (size_t i = 0; i < bucket_count; i++) {
-        Pair *current - bucket[i];
+        Pair *current = buckets[i];
 
         while (current != NULL) {
             fprintf(file, "%s %s\n", current->key, current->value);

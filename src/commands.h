@@ -10,7 +10,7 @@ typedef struct Pair {
 
 int load_Database(const char *filename, Pair ***buckets_ptr, int *pair_count, size_t *bucket_count_ptr);
 
-int save_Database(const char *filename, Pair ***buckets_ptr, size_t *bucket_count_ptr);
+int save_Database(const char *filename, Pair **buckets, size_t bucket_count);
 
 size_t get_Bucket_Index (const char *key, size_t bucket_count);
 

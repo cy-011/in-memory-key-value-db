@@ -587,8 +587,13 @@ The test initially failed because the long line was split into two commands. Aft
     END
 
 ### Error Handling
+- If the database file cannot be opened at startup, MiniDB starts with an empty table.
+- If memory allocation fails while loading a pair, loading returns and error and closes the file.
+- If the database file cannot be opened for saving, saving returns an error.
 
 ### Verification
+- Updated an existing key, exited, and restarted; the updated value loaded correcetly.
+- Delete a key, exited, and restarted; the key remained absent and the count remained 0;
 
 ## Phase 7: REST API integration
 
