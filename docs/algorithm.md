@@ -404,29 +404,109 @@ The test initially failed because the long line was split into two commands. Aft
         Set every bucket pointer to empty (NULL)
 
         When a pair is added 
-            Find the buckey for the new key
+            Find the bucket for the new key
             Use the new pair's pointer to link it to the pairs already in that bucket
             Increase the number of stored pairs by 1
     END
 
 
-### Hash Function
+### Hash Function 
+- Func name - get_Bucket_Index
+- The hash function uses a kye to choose a bucket. 
+- It calculates a number from the key's characters, then uses MOD to turn the number into a valid bucket index.
+    
+    START
+        Set hash to 0
+        FOR each character in the key
+            Multiply hash by 31
+            Add the character's numeric value
+        END FOR
+
+        Return hash MOD number of buckets
+    END
+        
 
 ### Collision Handling
+- Different keys can map to the same bucket. 
+- MiniDB stores those pairs in a linked list using each pair’s next pointer, then checks the keys in that list to find the right pair.
+
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| Store and retrieve colliding keys | `SET a first` and `SET i second` both save; `GET a` returns `first`; `GET i` returns `second` | Both saved; each GET returned its matching value | Pass |
+| Delete second key in collision chain | After storing both keys, `DELETE i` removes `i`; `GET a` returns `first`; `COUNT` is `1` | `a` remained with value `first`; COUNT was `1` | Pass |
+| Delete first key in collision chain | After storing both keys, `DELETE a` removes `a`; `GET i` returns `second`; `COUNT` is `1` | `i` remained with value `second`; COUNT was `1` | Pass |
 
 ### Command Algorithms
 
 #### SET
+    START
+        Check that the key and value are valid
+        Find the bucket for the key
+        Search that bucket for the key
+        IF found
+            Update its value
+        ELSE
+            Create and link a new pair
+            Increase pair_count 
+        END IF
+    END 
 
 #### GET
+    START 
+        Find the bucket for the key
+        Search that bucket for the key
+        IF the key is found
+            Display its value
+        ELSE 
+            Display "Key not found."
+        END IF
+    END
 
 #### DELETE
+    START
+        Find the bucket for the key
+        Search that bucket for the key
+        IF the key is found
+            Unlink the pair from the bucket's linked list
+            Free the pair's memory
+            Decrease pair_count by 1
+            Display "Deleted."
+        ELSE
+            Display "Key not found."
+        END IF
+    END
 
-#### KEYS and COUNT
+#### KEYS
+    START
+        FOR each bucket
+            Visit each pair in that bucket's linked list
+            Display the pair's key
+        END FOR
+    END
+
+#### COUNT
+    START
+        Display pair_count
+    END
 
 ### Resizing and Memory Cleanup
+- Resizing not implemented yet - table currently uses a fixed number of buckets
+
+- Memory Cleanup - free memory allocated for each `Pair`
+    START
+        FOR each bucket
+            visit each pair in its linked list
+            Save the next pointer
+            Free the current pair
+            Move to the saved next pair
+        END FOR
+        Free the bucket array
+    END
 
 ### Verification
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| Delete one key from a collision bucket | Store `a` and `i` with different values; delete `i`; `GET a` still returns `first`; `COUNT` is `1` | Both keys were saved; `DELETE i` showed `Deleted.`; `GET a` returned `first`; `COUNT` showed `1`; program exited with `EXIT` | Pass |
 
 ## Phase 6: File persistence
 

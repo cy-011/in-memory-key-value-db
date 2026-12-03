@@ -8,12 +8,12 @@ typedef struct Pair {
     struct Pair *next;
 } Pair;
 
-void handle_set(Pair **pairs, int *pair_count, int *capacity, const char *key, const char *value);
+void handle_set(Pair **buckets, int *pair_count, size_t bucket_count, const char *key, const char *value);
 
-void handle_get(const Pair pairs[], int pair_count, const char *key);
+void handle_get(Pair *const buckets[], size_t bucket_count, const char *key);
 
-void handle_delete(Pair pairs[], int *pair_count, const char *key);
+void handle_delete(Pair *buckets[], int *pair_count, size_t bucket_count, const char *key);
 
-void handle_keys(const Pair pairs[], int pair_count);
+void handle_keys(Pair *bucket[], size_t bucket_count);
 
 void handle_count(int pair_count);

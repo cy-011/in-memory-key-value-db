@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stddef.h>
 #include "commands.h"
 
 int main(){
     char input[100];
-    int bucket_count = 8;
+    size_t bucket_count = 8;
     int pair_count = 0; 
     Pair **buckets = calloc(bucket_count, sizeof *buckets);
 
@@ -56,9 +57,8 @@ int main(){
             if (key == NULL || value == NULL || extra != NULL){
                 printf("Usage: SET <key> <value>\n");
             } else {
-                handle_set(&pairs, &pair_count, &capacity, key, value);
+                handle_set(buckets, &pair_count, bucket_count, key, value);
             }
-            
         // GET: Show the value stored under a key.
         } else if (strcmp(command, "GET") == 0) {
             char *key = strtok(NULL, " ");
@@ -67,7 +67,7 @@ int main(){
             if (key == NULL || extra != NULL) {
                 printf("Usage: GET <key>\n");
             } else {
-                handle_get(pairs, pair_count, key);
+                handle_get(buckets, bucket_count, key);
             }
 
         // DELETE: Remove a key and its valus.
@@ -78,12 +78,12 @@ int main(){
             if (key == NULL || extra != NULL) {
                 printf("Usage: DELETE <KEY>\n");
             } else {
-                handle_delete(pairs, &pair_count, key);
+                handle_delete(buckets, &pair_count, bucket_count, key);
             }
 
         // List all stored keys.
         } else if (strcmp(command, "KEYS") == 0) {
-            handle_keys(pairs, pair_count);  
+            handle_keys(buckets, bucket_count);  
 
         // COUNT: Show how many pairs are stored.
         } else if (strcmp(command, "COUNT") == 0) {
@@ -94,6 +94,17 @@ int main(){
         }
     }
     
-    free(pairs);
+    // Memory Cleanup - free memory allocated for each `Pair`
+    for (size_t i = 0; i < bucket_count; i++) {
+        Pair *current = buckets[i];
+
+        while (current != NULL) {
+            Pair *next = current->next;
+            free(current);
+            current = next;
+        }
+    }
+
+    free(buckets);
     return 0;
 }
