@@ -14,7 +14,46 @@ size_t get_Bucket_Index (const char *key, size_t bucket_count) {
     return hash % bucket_count;
 }
 
-void handle_set(Pair **buckets, int *pair_count, size_t bucket_count, const char *key, const char *value){
+static int resize_Buckets(Pair ***buckets_ptr, size_t *bucket_count_ptr) {
+
+    // Double the bucket count for the larger table.
+    size_t old_count = *bucket_count_ptr;
+    size_t new_count = old_count * 2;
+
+    // Allocate a new bucket array with zll bucket pointers set to NULL.
+    Pair **new_buckets = calloc(new_count, sizeof *new_buckets);
+
+    if (new_buckets == NULL) {
+        return 0;
+    }
+
+    // Rehash every existing pair into the new bucket array.
+    for (size_t i = 0; i < old_count; i++) {
+        Pair *current = (*buckets_ptr)[i];
+
+        while (current != NULL) {
+            // Save the next pair before changing this pair's link.
+            Pair *next = current->next;
+
+            // Find this pair's bucket in the larger table.
+            size_t new_index = get_Bucket_Index(current->key, new_count);
+
+            // Link the pair into the new bucket.
+            current->next = new_buckets[new_index];
+            new_buckets[new_index] = current;
+
+            current = next;
+        }
+    }
+
+    free(*buckets_ptr);
+    *buckets_ptr = new_buckets;
+    *bucket_count_ptr = new_count;
+
+    return 1;
+}
+
+void handle_set(Pair ***buckets_ptr, int *pair_count, size_t *bucket_count_ptr, const char *key, const char *value){
 
     // Reject keys or values that are too long for a Pair.
     if (strlen(key) >= 50 || strlen(value) >= 50) {
@@ -24,8 +63,8 @@ void handle_set(Pair **buckets, int *pair_count, size_t bucket_count, const char
     } else {
         
         // Use the key's hash to select the bucket to search.
-        size_t index = get_Bucket_Index(key, bucket_count);
-        Pair *current = buckets[index];
+        size_t index = get_Bucket_Index(key, *bucket_count_ptr);
+        Pair *current = (*buckets_ptr)[index];
 
         while (current != NULL) {
             if (strcmp(current->key, key) == 0) {
@@ -34,21 +73,31 @@ void handle_set(Pair **buckets, int *pair_count, size_t bucket_count, const char
                 return;
             }
             current = current->next;
-         }
+        }
 
-         // Create a new pair if the key was not found.
-         Pair *new_pair = malloc(sizeof *new_pair);
-         if (new_pair == NULL) {
+        // Create a new pair if the key was not found.
+        Pair *new_pair = malloc(sizeof *new_pair);
+        if (new_pair == NULL) {
             printf("Could not allocate memory.\n");
             return;
-         }
+        }
+
+        // Grow the table before adding a new pair if all buckets are occupied.
+        if((size_t)*pair_count >= *bucket_count_ptr) {
+            if(!resize_Buckets(buckets_ptr, bucket_count_ptr)) {
+                printf("Could not resize table.\n");
+                return;
+            }
+            // Bucket count changed, recalculate this key's bucket.
+            index = get_Bucket_Index(key, *bucket_count_ptr);
+        }
 
         strcpy(new_pair->key, key);
         strcpy(new_pair->value, value);
 
         // Link the new pair to the front of its bucket.
-        new_pair->next = buckets[index];
-        buckets[index] = new_pair;
+        new_pair->next = (*buckets_ptr)[index];
+        (*buckets_ptr)[index] = new_pair;
         (*pair_count)++;
         printf("Saved.\n");
     }

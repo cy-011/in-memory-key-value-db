@@ -57,7 +57,7 @@ int main(){
             if (key == NULL || value == NULL || extra != NULL){
                 printf("Usage: SET <key> <value>\n");
             } else {
-                handle_set(buckets, &pair_count, bucket_count, key, value);
+                handle_set(&buckets, &pair_count, &bucket_count, key, value);          
             }
         // GET: Show the value stored under a key.
         } else if (strcmp(command, "GET") == 0) {

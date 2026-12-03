@@ -8,7 +8,11 @@ typedef struct Pair {
     struct Pair *next;
 } Pair;
 
-void handle_set(Pair **buckets, int *pair_count, size_t bucket_count, const char *key, const char *value);
+size_t get_Bucket_Index (const char *key, size_t bucket_count);
+
+static int resize_Buckets(Pair ***buckets_ptr, size_t *bucket_count_ptr);
+
+void handle_set(Pair ***buckets_ptr, int *pair_count, size_t *bucket_count_ptr, const char *key, const char *value);
 
 void handle_get(Pair *const buckets[], size_t bucket_count, const char *key);
 

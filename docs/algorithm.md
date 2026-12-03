@@ -252,25 +252,25 @@ Add a new key and value, or change the value of an existing key.
         Display the number of stored pairs
     END 
 
-## Phase 3.6: Code Refactoring
+### Phase 3.6: Code Refactoring
 
-### Objective
+#### Objective
 - Seperate the database commands into smaller functions so the code is easier to read and maintain.
 
-### Changes made
+#### Changes made
 - Move the SET, GET, DELETE, KEYS, and COUNT operations into functions in command.c.
 - Added their declarations and the shared Pair defination to commands.h.
 - Kept command input and argument checks in main.c.
 
-### Veficication
+#### Veficication
 - Ran MiniDB and tested SET name Alice, GET name, COUNT, KEYS, and DELETE name.
 - The commands displayed Saved., Alice, 1, name, and Deleted., respectively.
 - Get name displayed Unknown command. Type HELP., showinf that command names are case-sensitive.
 - EXIT closed the program.
 
-## Phase 3.7: Boundary Testing
+### Phase 3.7: Boundary Testing
 
-### 1. Empty database and invalid input
+#### 1. Empty database and invalid input
 | Test | Command or setup | Expected | Actual | Result |
 |---|---|---|---|---|
 | Count empty database | COUNT | 0 | 0 | Pass |
@@ -283,7 +283,7 @@ Add a new key and value, or change the value of an existing key.
 | GET nonexistent key | GET missing | Key not found. | Key not found. | Pass |
 | DELETE nonexistent key | DELETE missing | Key not found. | Key not found. | Pass |
 
-### 2. Add, update, and delete
+#### 2. Add, update, and delete
 | Test | Command or setup | Expected | Actual | Result |
 |---|---|---|---|---| 
 | Add a new key | SET name Alice | Saved. | Saved. | Pass |
@@ -296,7 +296,7 @@ Add a new key and value, or change the value of an existing key.
 | Count after deleting | COUNT	| 0 | 0 | Pass |
 | Retrieve deleted key | GET name | Key not found. | Key not found. | Pass |
 
-### 3. Length limits
+#### 3. Length limits
 | Test | Command or setup | Expected | Actual | Result |
 |---|---|---|---|---| 
 | Maximum valid key length (49-character key) | SET + 49 a character + x as the value | Saved. | Saved. | Pass |
@@ -305,7 +305,7 @@ Add a new key and value, or change the value of an existing key.
 | Value exceeds maximum length (50-character value) | SET short + 50 d characters | Key or value is too long. | Key or value is too long. | Pass |
 | Count after rejected SET commands | COUNT after the four SET commands | 2 | 2 | Pass |
 
-### 4. Full database
+#### 4. Full database
 Added 100 different keys (`k1` to `k100`) before running these tests. 
 | Test | Command or setup | Expected | Actual | Result |
 |---|---|---|---|---| 
@@ -315,7 +315,7 @@ Added 100 different keys (`k1` to `k100`) before running these tests.
 | Retrieve updated value when full | GET k1 | changed | changed | Pass |
 | Count after update when full | COUNT | 100 | 100 | Pass |
 
-### 5. Input buffer limit
+#### 5. Input buffer limit
 | Test | Command or setup | Expected | Actual | Result |
 |---|---|---|---|---| 
 | Input longer than the 100-character buffer | SET with a 120-character key and x as the value, followed by COUNT | `Input too long.`; COUNT is `0` | `Input too long.`; COUNT was `0` | Pass |
@@ -490,7 +490,29 @@ The test initially failed because the long line was split into two commands. Aft
     END
 
 ### Resizing and Memory Cleanup
-- Resizing not implemented yet - table currently uses a fixed number of buckets
+- Resizing - grows the bucket array and redistributes the existing pairs using bucket count.
+    START
+        Double the bucket count
+        Allocate a new empty bucket array
+
+        IF allocation fails
+            Keep the old table unchanged
+            Report failure
+        ELSE
+            FOR each bucket in the old array
+                FOR each pair's next pointer
+                    Calculate its new bucket index
+                    Link the pair into the new bucket
+                    Continue with the saved next pair
+                END FOR
+            END FOR
+
+            Free the old bucket array
+            Replace the old bucket array with the new one
+            Update the bucket count
+            Report success
+        END IF
+    END
 
 - Memory Cleanup - free memory allocated for each `Pair`
     START
@@ -504,9 +526,18 @@ The test initially failed because the long line was split into two commands. Aft
     END
 
 ### Verification
+
+#### Collision Handling Test
 | Test | Expected | Actual | Result |
 |---|---|---|---|
-| Delete one key from a collision bucket | Store `a` and `i` with different values; delete `i`; `GET a` still returns `first`; `COUNT` is `1` | Both keys were saved; `DELETE i` showed `Deleted.`; `GET a` returned `first`; `COUNT` showed `1`; program exited with `EXIT` | Pass |
+| Delete later pair in a collision bucket | Store `a` and `i`; delete `i`; `GET a` returns `first`; `COUNT` is `1` | [Record your observed output] | Pass/Fail |
+| Delete first pair in a collision bucket | Store `a` and `i`; delete `a`; `GET i` returns `second`; `COUNT` is `1` | [Record your observed output] | Pass/Fail |
+
+#### Resizing Test
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| Resize after reaching 8 buckets | Add 9 unique pairs; all remain retrievable and `COUNT` is 9 | Added `k1`–`k9`; `COUNT` was 9; `GET k1` returned `v1`; `GET k9` returned `v9`; `KEYS` listed all 9 keys | Pass |
+| Commands after resizing | Update and delete still work; count changes correctly | Updated `k9`, retrieved its new value, deleted `k1`, and count became 8 | Pass |
 
 ## Phase 6: File persistence
 
