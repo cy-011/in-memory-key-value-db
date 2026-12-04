@@ -36,7 +36,7 @@ int main(){
         return 1;
     }
 
-    ApiContext api = { &buckets, &bucket_count };
+    ApiContext api = { &buckets, &bucket_count, &pair_count };
     register_api_handlers(server, &api);
 
     while(1){

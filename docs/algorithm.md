@@ -633,11 +633,16 @@ The test initially failed because the long line was split into two commands. Aft
 ### PUT /key?key=name
 1. Civetweb calls the registered `/key` handler.
 2. The handler checks that the request method is `PUT`.
-3. It reads and validate the key and request body.
+3. t reads the `key` from the query parameter and the value from the request body.
 4. It adds or updates the pair in the shared hash table.
 5. It returns an HTTP success response.
 
 ### DELETE /key?key=name
+1. Civetweb calls the registered `/key` handler.
+2. The handler checks that the request method is `DELETE`.
+3. It reads and validate the `key` query parameter.
+4. It deletes the pair from the shared hash table.
+5. It returns an HTTP success response.
 
 ### GET /key
 

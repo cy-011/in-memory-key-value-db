@@ -11,6 +11,7 @@
 typedef struct {
     Pair ***buckets;
     size_t *bucket_count;
+    int *pair_count;
 } ApiContext;
 
 void register_api_handlers(struct mg_context *server, ApiContext *api);
