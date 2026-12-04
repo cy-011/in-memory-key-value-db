@@ -6,6 +6,7 @@
 #include "civetweb.h"
 #include "api.h"
 
+// "GET /key" 
 static int key_handler(struct mg_connection *conn, void *data) {
 
     // Get the shared MiniDB table and make buffers for the requested key and its value.

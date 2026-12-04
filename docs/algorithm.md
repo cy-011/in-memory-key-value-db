@@ -616,31 +616,34 @@ The test initially failed because the long line was split into two commands. Aft
 
 ### Starting the Server
 
-### Handling a Key Request
-    HTTP GET /key?key=name
-            ↓
-    CivetWeb calls your registered key handler
-            ↓
-    The handler reads "name" from the request
-            ↓
-    The handler calls find_value(...)
-            ↓
-    The handler sends the returned value to the HTTP client
+### GET /key?key=name
+1. CivetWeb receives the request and calls the registered `/key` handler.
+2. The handler checks that the request method is `GET`.
+3. It reads and validates the `key` query parameter.
+4. It calls the reusable lookup operation.
+5. If the key is found, it returns the value with HTTP 200.
+6. If the key is missing it return HTTP 404.
 
 ### Reusable lookup operation
-    START
-        Search the hash table for the key
-        IF found
-            Copy its value into the output buffet
-            Return success
-        ELSE
-            Return not found
-        END IF
-    END 
+1. Find the key's hash-table bucket.
+2. Search the bucket's linked list for the key.
+3. If found, copy its value to the output buffer and return success.
+4. Otherwise, return not found.
 
-### Listing Keys and Counting Pairs
+### PUT /key?key=name
+1. Civetweb calls the registered `/key` handler.
+2. The handler checks that the request method is `PUT`.
+3. It reads and validate the key and request body.
+4. It adds or updates the pair in the shared hash table.
+5. It returns an HTTP success response.
 
-### Shutting Down
+### DELETE /key?key=name
+
+### GET /key
+
+### GET /count
+ 
+### Shutting Down and Saving Data
 
 ### Error Handling
 
