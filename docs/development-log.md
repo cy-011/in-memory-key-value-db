@@ -103,3 +103,38 @@
 
 ### Next Steps
 - Begin Phase 7: REST API integration.
+
+## 4 December 2026 — REST API Integration
+
+### Completed
+- Added CivetWeb and started the HTTP server on port `9090`.
+- Added the `GET /key` handler to retrieve a stored value using the shared hash table.
+- Added a reusable `find_value` operation for looking up a key.
+
+### Verification
+- Requested `/hello` with `curl` and received `Hello from MiniDB`.
+- Tested `GET /key` with an existing key and received its value.
+- Tested `GET /key` with a missing key and received HTTP `404`.
+
+### Next Steps
+- Add `PUT` and `DELETE` operations to the `/key` handler.
+- Add `GET /keys` and `GET /count` routes.
+- Test API changes for persistence after restarting MiniDB.
+
+## 5 December 2026 — REST API Integration
+
+### Completed
+- Added `PUT /key` to add or update a pair using the HTTP request body.
+- Added `DELETE /key` to remove a pair.
+- Added `GET /keys` to list stored keys and `GET /count` to return the pair count.
+- Added responses for missing keys, unsupported methods, and oversized PUT values.
+- Updated the Phase 7 algorithm and verification notes.
+
+### Verification
+- Tested the API routes with `curl`: GET, PUT, DELETE, keys, and count.
+- Confirmed a missing key returns HTTP `404`, a missing key parameter returns HTTP `400`, and an unsupported `POST` returns HTTP `405`.
+- Confirmed an oversized PUT value returns HTTP `400`.
+- Stored `fruit = mango` through HTTP PUT, exited and restarted MiniDB, then confirmed GET still returned `mango`.
+
+### Next Steps
+- Review the Phase 7 changes and continue with the next project phase.
