@@ -682,7 +682,25 @@ The test initially failed because the long line was split into two commands. Aft
 - A PUT request with an oversized value returned HTTP 400.
 - Persistence: after exiting and restarting MiniDB, `GET /key?key=fruit` still returned `mango`.
 
-## Phase 8: Testing and performance evaluation
+## Phase 8: Testing and Performance Evaluation
 
+### Objectives
+
+### Test Plan
+#### Core Database Operations
+#### REST API Routes
+#### Error Handling
+#### Persistence
+
+### Test Results
+
+### Performance Evaluation
+#### Test Data Sizes
+#### Measurements
+#### Results and Observations
+
+### Issues Found and Fixes
+
+### Summary and Next Steps
 
 

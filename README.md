@@ -40,7 +40,7 @@ A lightweight in-memory key-value database developed from scratch using C.
 - [x] Phase 4: Dynamic memory allocation
 - [x] Phase 5: Hashmap implementation
 - [x] Phase 6: File persistence
-- [ ] Phase 7: REST API integration
+- [x] Phase 7: REST API integration
 - [ ] Phase 8: Testing and performance evaluation
 
 ## Technologies
