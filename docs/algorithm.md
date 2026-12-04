@@ -668,12 +668,15 @@ The test initially failed because the long line was split into two commands. Aft
 - I sent an HTTP PUT request to store `fruit = mango`, exited MiniDB, and restarted it, A GET request for `fruit` returned `mango`, confirming the value persisted.
 
 ### Verification
-- `GET /key` returns a saved value, or 404 for a missing key.
-- `PUT /key` adds a pair; a follow-up GET returns its value.
-- `DELETE /key` removes a pair; a follow-up GET returns 404.
-- `GET /keys` lists the stored keys.
-- `GET /count` returns the number of stored pairs.
-- Persistence: an HTTP PUT value (`fruits -> mango`) was still availble after exiting and restarting MiniDB.
+- `GET /key?key=fruit` returned `mango`.
+- `PUT /key?key=fruit` returned HTTP 200; a follow-up GET returned `mango`.
+- `DELETE /key?key=fruit` returned HTTP 200; a follow-up GET returned HTTP 404.
+- `GET /keys` listed the stored keys.
+- `GET /count` returned the number of stored pairs.
+- A request without a `key` parameter returned HTTP 400.
+- An unsupported `POST` request returned HTTP 405.
+- A PUT request with an oversized value returned HTTP 400.
+- Persistence: after exiting and restarting MiniDB, `GET /key?key=fruit` still returned `mango`.
 
 ## Phase 8: Testing and performance evaluation
 
