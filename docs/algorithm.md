@@ -615,6 +615,10 @@ The test initially failed because the long line was split into two commands. Aft
 | `GET /count` | Return the number of stored pairs |
 
 ### Starting the Server
+1. Initialize CivetWeb.
+2. Start the server on port 9090.
+3. Create the API context using the shared hash table and pair count.
+4. Register the `/key`, `/keys`, and `/count` handlers.
 
 ### GET /key?key=name
 1. CivetWeb receives the request and calls the registered `/key` handler.
