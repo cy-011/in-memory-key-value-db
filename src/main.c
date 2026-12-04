@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include "commands.h"
 
+#include "civetweb.h"
+#include "api.h"
 #define DATABASE_FILE "minidb.txt"
 
 int main(){
@@ -23,6 +25,19 @@ int main(){
         free(buckets);
         return 1;
     }
+
+    mg_init_library(0);
+
+    const char *options[] = {"listening_ports", "9090", NULL};
+    struct mg_context *server = mg_start(NULL, 0, options);
+
+    if (server == NULL) {
+        printf("Could not start HTTP server.\n");
+        return 1;
+    }
+
+    ApiContext api = { &buckets, &bucket_count };
+    register_api_handlers(server, &api);
 
     while(1){
         printf("minidb >>> ");
@@ -105,6 +120,9 @@ int main(){
             printf("Unknown command. Type HELP.\n");
         }
     }
+
+    mg_stop(server);
+    mg_exit_library();
     
     // Memory Cleanup - free memory allocated for each `Pair`
     for (size_t i = 0; i < bucket_count; i++) {

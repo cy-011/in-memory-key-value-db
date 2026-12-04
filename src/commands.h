@@ -1,3 +1,6 @@
+#ifndef COMMANDS_H
+#define COMMANDS_H
+
 #include <stdio.h>
 #include <string.h>
 #define MAX_PAIRS 100
@@ -25,3 +28,7 @@ void handle_delete(Pair *buckets[], int *pair_count, size_t bucket_count, const 
 void handle_keys(Pair *bucket[], size_t bucket_count);
 
 void handle_count(int pair_count);
+
+int find_value(Pair **buckets, size_t bucket_count, const char *key, char *value_out);
+
+#endif

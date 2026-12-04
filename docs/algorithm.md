@@ -598,6 +598,54 @@ The test initially failed because the long line was split into two commands. Aft
 
 ## Phase 7: REST API integration
 
+### Objective
+- Allow programs to use MiniDB over HTTP.
+- Have API requests operate on the same hash table as the terminal commands.
+- Save changes to the database file when MiniDB exits.
+
+### API Routes
+- HTTP method: the action such as `GET` to retrieve or `PUT` to add/update.
+- Path: the resource, such as `/key` or `/count`.
+
+| Request | Purpose |
+| `GET /key?key=name` | Retrieve a value |
+| `PUT /key?key=name` | Add or update a pair |
+| `DELETE /key?key=name` | Delete a pair |
+| ` GET /keys` | List a stored keys |
+| `GET /count` | Return the number of stored pairs |
+
+### Starting the Server
+
+### Handling a Key Request
+    HTTP GET /key?key=name
+            ↓
+    CivetWeb calls your registered key handler
+            ↓
+    The handler reads "name" from the request
+            ↓
+    The handler calls find_value(...)
+            ↓
+    The handler sends the returned value to the HTTP client
+
+### Reusable lookup operation
+    START
+        Search the hash table for the key
+        IF found
+            Copy its value into the output buffet
+            Return success
+        ELSE
+            Return not found
+        END IF
+    END 
+
+### Listing Keys and Counting Pairs
+
+### Shutting Down
+
+### Error Handling
+
+### Verification
+
 ## Phase 8: Testing and performance evaluation
 
 

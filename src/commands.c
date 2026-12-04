@@ -257,3 +257,19 @@ void handle_keys(Pair *buckets[], size_t bucket_count) {
 void handle_count(int pair_count){
     printf("%d\n", pair_count);
 }
+
+int find_value(Pair **buckets, size_t bucket_count, const char *key, char *value_out) {
+
+    size_t index = get_Bucket_Index(key, bucket_count);
+    Pair *current = buckets[index];
+
+    while (current != NULL) {
+        if (strcmp(current->key, key) == 0) {
+            strcpy(value_out, current->value);
+            return 1; // found
+        }
+        current = current->next;
+    }
+
+    return 0; // not found
+}
