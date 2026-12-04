@@ -659,14 +659,21 @@ The test initially failed because the long line was split into two commands. Aft
 ### Shutting Down and Saving Data
 
 #### Saving on Exit
+- When the users enters `EXIT`, MiniDB saves the current key-value pairs to `minidb.txt`.
 
 #### Loading on Startup
+- When MiniDB starts, it loads saved key-value pairs from `minidb.txt` into the hash table.
 
 #### Persistence Check
-
-### Error Handling
+- I sent an HTTP PUT request to store `fruit = mango`, exited MiniDB, and restarted it, A GET request for `fruit` returned `mango`, confirming the value persisted.
 
 ### Verification
+- `GET /key` returns a saved value, or 404 for a missing key.
+- `PUT /key` adds a pair; a follow-up GET returns its value.
+- `DELETE /key` removes a pair; a follow-up GET returns 404.
+- `GET /keys` lists the stored keys.
+- `GET /count` returns the number of stored pairs.
+- Persistence: an HTTP PUT value (`fruits -> mango`) was still availble after exiting and restarting MiniDB.
 
 ## Phase 8: Testing and performance evaluation
 

@@ -1,1 +1,2 @@
 name Alice
+fruit mango
