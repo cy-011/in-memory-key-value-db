@@ -6,7 +6,6 @@
 #include "civetweb.h"
 #include "api.h"
 
-// GET logic
 static int key_handler(struct mg_connection *conn, void *data) {
 
     // Get the shared MiniDB table and make buffers for the requested key and its value.
@@ -86,8 +85,64 @@ static int key_handler(struct mg_connection *conn, void *data) {
     return 405;
 }
 
+static int count_handler(struct mg_connection *conn, void *data) {
 
+    // Get the API context passed in when this route was registered.
+    ApiContext *api = data;
+
+    // Read the number of stored key-value pairs.
+    int count = *api->pair_count;
+
+    // Convert the count to text for the HTTP response.
+    char response[32];
+    snprintf(response, sizeof(response), "%d", count);
+
+    // Send the count back to the client.
+    mg_send_http_ok(conn, "textplain", strlen(response));
+    mg_write(conn, response, strlen(response));
+    return 200;
+}
+
+static int keys_handler(struct mg_connection *conn, void *data) {
+
+    // Get the API context passed in when this route was registered.
+    ApiContext *api = data;
+
+    char response[4096];
+    size_t used = 0;
+
+    // Visit each bucket in the hash table.
+    for (size_t i = 0; i < *api->bucket_count; i++) {
+        Pair *current = (*api->buckets)[i];
+
+        // Walk through this bucket's linked list.
+        while (current != NULL) {
+            size_t key_length = strlen(current->key);
+
+            // Check there is room for the key and a newline.
+            if (used + key_length + 1 >= sizeof(response)) {
+                mg_send_http_error(conn, 500, "Key list too large\n");
+                return 500;
+            }
+
+            // Add the key and newline to the response.
+            memcpy(response + used, current->key, key_length);
+            used += key_length;
+            response[used++] = '\n';
+            response[used] = '\0';
+
+            current = current->next;
+        }
+    }
+
+    // Send the list of keys to the HTTP client.
+    mg_send_http_ok(conn, "text/plain", used);
+    mg_write(conn, response, used);
+    return 200;
+}
 
 void register_api_handlers(struct mg_context *server, ApiContext *api) {
     mg_set_request_handler(server, "/key", key_handler, api);
+    mg_set_request_handler(server, "/count", count_handler, api);
+    mg_set_request_handler(server, "/keys", keys_handler, api);
 }

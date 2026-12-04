@@ -15,5 +15,6 @@ typedef struct {
 } ApiContext;
 
 void register_api_handlers(struct mg_context *server, ApiContext *api);
+static int keys_handler(struct mg_connection *conn, void *data);
 
 #endif

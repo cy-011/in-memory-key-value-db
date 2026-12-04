@@ -644,11 +644,25 @@ The test initially failed because the long line was split into two commands. Aft
 4. It deletes the pair from the shared hash table.
 5. It returns an HTTP success response.
 
-### GET /key
-
 ### GET /count
+1. CivetWeb receives the request and calls the registered `/count` handler.
+2. The handler reads the current pair count from the shared MiniDB context.
+3. It converts the count to text.
+4. It returns the count with HTTP 200.
+
+### GET /keys
+1. CivetWeb receives the request and calls the registered `/keys` handler.
+2. The handler visits each bucket in the shared hash table.
+3. It walks through each bucket’s linked list and collects every key.
+4. It returns the keys as text, one key per line, with HTTP 200.
  
 ### Shutting Down and Saving Data
+
+#### Saving on Exit
+
+#### Loading on Startup
+
+#### Persistence Check
 
 ### Error Handling
 
