@@ -10,7 +10,7 @@ A lightweight in-memory key-value database developed from scratch using C.
 - Implement data structures and memory management.
 - Understand backend development and API integration.
 
-## Planned Features
+## Implemented Features
 - Store key-value pairs.
 - Retrieve stored values.
 - Update existing values.
@@ -18,20 +18,31 @@ A lightweight in-memory key-value database developed from scratch using C.
 - Display all stored records.
 - Save and load data from files.
 
-    ## Supported Commands
+## Supported Commands
 
-    | Command | Description | Example |
-    |---|---|---|
-    | `HELP` | Display availble commands | `HELP` |
-    | `EXIT` | Terminate the program | `EXIT` |
-    | `SET <key> <value>` |Create or update a record | `SET name John` |
-    | `GET <key> <value>` | Retrieve a stored value | `GET name` |
-    | `DELETE <key>` | Delete a record | `DELETE name` |
-    | `KEYS` | List all stored keys | `KEYS` |
-    | `COUNT` | Display the number of stored records | `COUNT` |
+| Command | Description | Example |
+|---|---|---|
+| `HELP` | Display availble commands | `HELP` |
+| `EXIT` | Terminate the program | `EXIT` |
+| `SET <key> <value>` |Create or update a record | `SET name John` |
+| `GET <key>` | Retrieve a stored value | `GET name` |
+| `DELETE <key>` | Delete a record | `DELETE name` |
+| `KEYS` | List all stored keys | `KEYS` |
+| `COUNT` | Display the number of stored records | `COUNT` |
     
-    **Note:** Commands are currently case-sensitive.
+**Note:** Commands are currently case-sensitive.
     
+## REST API
+
+The server runs on port `9090`.
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/key?key=<key>` | Retrieve a value |
+| PUT | `/key?key=<key>` | Add or update a pair using the request body as the value |
+| DELETE | `/key?key=<key>` | Delete a pair |
+| GET | `/keys` | List stored keys |
+| GET | `/count` | Return the number of stored pairs |
+
 ## Development Roadmap
 
 - [x] Phase 1: Basic database structure
@@ -41,13 +52,12 @@ A lightweight in-memory key-value database developed from scratch using C.
 - [x] Phase 5: Hashmap implementation
 - [x] Phase 6: File persistence
 - [x] Phase 7: REST API integration
-- [ ] Phase 8: Testing and performance evaluation
+- [x] Phase 8: Testing and performance evaluation
 
 ## Technologies
 - C
+- CivetWeb (REST API server)
 - Git and GitHub
-- Python (planned)
-- FastAPI (planned)
 
 ## Project Status
-In development.
+Complete. All eight development phases are finished.
