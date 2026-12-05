@@ -30,7 +30,7 @@ A lightweight in-memory key-value database developed from scratch using C.
 | `KEYS` | List all stored keys | `KEYS` |
 | `COUNT` | Display the number of stored records | `COUNT` |
     
-**Note:** Commands are currently case-sensitive.
+**Note:** Commands are case-sensitive.
     
 ## REST API
 
