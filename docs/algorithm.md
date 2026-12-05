@@ -685,14 +685,57 @@ The test initially failed because the long line was split into two commands. Aft
 ## Phase 8: Testing and Performance Evaluation
 
 ### Objectives
+- Check that MiniDB's core database operations work correctly.
+- Check that each REST API route returns the expected result.
+- Check error handling and persistence.
+- Measure hor operation times changes as the number of stored pairs grows.
 
 ### Test Plan
+
 #### Core Database Operations
+- test `SET`, `GET`, `DELETE`, and `COUNT` in the MiniDB terminal.
+
 #### REST API Routes
+- test `GET /key`, `PUT /key`, `DELETE /key`, `GET /keys`, and `GET /count`.
+
 #### Error Handling
+- tets a missing a key, an unsupported method, and a PUT value that is too long.
+
 #### Persistence
+- add a pair, exit MiniDB normally, restart it, and check that the pair remains.
 
 ### Test Results
+Core Database Operations 
+| Test | Actual | Result |
+|---|---|---|
+| `SET testkey hello`, then `GET testkey` | Displayed `hello` | Pass |
+| Update `testkey` to `updated`, then `GET testkey` | Displayed `updated` | Pass |
+| `DELETE testkey`, then `GET testkey` | Displayed “Key not found.” | Pass |
+| Add `name` and `abc`, then run `KEYS` | Listed `abc` and `name` | Pass |
+| Run `COUNT` after adding `name` and `abc` | Returned `2` | Pass |
+| Run `Keys` with mixed capitalization | Rejected as an unknown command; uppercase `KEYS` worked | Pass (case-sensitive behavior) |
+
+REST API Routes
+| Test | Actual | Result |
+|---|---|---|
+| `PUT /key?key=testkey` with body `hello` | Returned HTTP 200 and `OK` | Pass |
+| `GET /key?key=testkey` | Returned HTTP 200 and `hello` | Pass |
+| `GET /keys` | Listed `abc`, `name`, and `testkey` | Pass |
+| `GET /count` | Returned HTTP 200 and `3` | Pass |
+| `DELETE /key?key=testkey`, then GET it | DELETE returned HTTP 200; follow-up GET returned HTTP 404 | Pass |
+
+Error Handling
+| Test | Actual | Result |
+|---|---|---|
+| `GET /key` without a `key` parameter | Returned HTTP 400 Bad Request | Pass |
+| `POST /key?key=testkey` | Returned HTTP 405 Method Not Allowed | Pass |
+| PUT with a value longer than the buffer allows | Returned HTTP 400 Bad Request | Pass |
+| GET a key that does not exist | Returned HTTP 404 Not Found | Pass |
+
+Persistence
+| Test | Actual | Result |
+|---|---|---|
+| Store `persisttest = savedvalue` with HTTP PUT, exit and restart MiniDB, then GET the key | Returned HTTP 200 and `savedvalue` after restart | Pass |
 
 ### Performance Evaluation
 #### Test Data Sizes
