@@ -138,3 +138,17 @@
 
 ### Next Steps
 - Review the Phase 7 changes and continue with the next project phase.
+
+## 5 December 2026 – Testing and Performance Evaluation
+
+### Completed
+- Tested core database operations: setting, getting, updating, deleting, listing keys, and counting pairs.
+- Tested REST API routes for GET, PUT, DELETE, `/keys`, and `/count`.
+- Checked error handling for a missing key parameter, an unsupported method, a missing key, and a value that was too long.
+- Verified persistence by storing a value through the REST API, restarting MiniDB, and retrieving the value.
+- Measured insert and lookup runs using generated commands for 100, 1,000, and 10,000 pairs.
+
+### Results
+- All recorded functional checks passed.
+- MiniDB-reported total times were recorded in the Phase 8 measurements table. They include startup and shutdown time.
+- Phase 8 is complete.

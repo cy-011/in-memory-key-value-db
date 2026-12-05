@@ -738,12 +738,28 @@ Persistence
 | Store `persisttest = savedvalue` with HTTP PUT, exit and restart MiniDB, then GET the key | Returned HTTP 200 and `savedvalue` after restart | Pass |
 
 ### Performance Evaluation
+
 #### Test Data Sizes
+- Tested with 100, 1,000, and 10,000 key-value pairs.
+- Generated the data using scripted `SET` commands with unique keys (`k0`, `k1`, …) and matching values (`v0`, `v1`, …).
+- Used matching scripted `GET` commands to look up each key.
+
 #### Measurements
+
+| Number of pairs | Insert time (MiniDB-reported) | Lookup time (MiniDB-reported) | Machine / method |
+|---:|---:|---:|---|
+| 100 | 2.014 s | 2.015 s | MacBook Air; generated SET/GET commands |
+| 1,000 | 2.015 s | 2.034 s | MacBook Air; generated SET/GET commands |
+| 10,000 | 2.011 s | 2.021 s | MacBook Air; generated SET/GET commands |
+
 #### Results and Observations
+- The reported times were similar across the three data sizes. These measurements include MiniDB's startup and shutdown time, so they do not show operation time alone.
 
 ### Issues Found and Fixes
+- No issues were found during these tests.
 
 ### Summary and Next Steps
-
+- Core database operations, REST API routes, error handling, and persistence checks passed.
+- Performance checks covered 100, 1,000, and 10,000 pairs. The recorded times include MiniDB startup and shutdown.
+- No further steps remain; Phase 8 and the project are complete.
 
